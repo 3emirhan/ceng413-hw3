@@ -1,0 +1,10 @@
+# Non-secret settings (Compose: the plain environment: lines)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hw3-config
+data:
+  APP_ENV: "production"
+  PORT: "8080"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
