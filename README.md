@@ -27,11 +27,9 @@ kubectl run tmp --rm -it --image=busybox:1.37 --restart=Never -- wget -qO- http:
 ```
 
 ## What I saw
-- `redis` and both `app` Pods reached `1/1 Running`. The app Pods became Ready only after Redis was Ready.
-- `wget http://app` returned the JSON message, and `visit_count` went up by 1 on every call.
-- `/health` returned `{"redis": "connected", "status": "healthy"}`.
-- `kubectl describe pod` showed the image tag `1.0`, both probes, the CPU/memory requests and limits, and the env vars from `hw3-config` and `hw3-secret`.
-- Screenshots: `screenshot-get-pods.png`, `screenshot-describe.png`.
+- All Pods reached `1/1 Running` with 0 restarts: `redis` and both `app` replicas (one on `controlplane`, one on `node01`). See `screenshot-get-pods.png`.
+- `wget -qO- http://app` from a temporary busybox Pod returned the app's JSON (`"environment": "production"`), so the Service name works inside the cluster.
+- `kubectl describe pod` showed the pinned image `ghcr.io/3emirhan/ceng413-hw3-app:1.0`, the liveness probe on `/live` and the readiness probe on `/health`, requests `50m`/`64Mi` and limits `250m`/`128Mi`, the settings from ConfigMap `hw3-config`, and `REDIS_PASSWORD` taken from Secret `hw3-secret` (the value itself is not shown). See `screenshot-describe.png`.
 
 ## Clean up
 ```bash
